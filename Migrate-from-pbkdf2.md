@@ -8,7 +8,8 @@ users.forEach(user => {
   var hash = JSON.stringify({
     hash: JSON.stringify({
       salt: user.salt,
-      secret: user.secret, // Should be encoded in base64. If secret was saved with another base, convert it to base 64
+      secret: user.secret, // Should be encoded in base64. If secret was saved with
+                           // another base, convert it to base64.
       iterations: user.iterations,
       keylen: user.keylen,
       digest: user.digest // 'sha1' or 'sha256' or 'sha512'
