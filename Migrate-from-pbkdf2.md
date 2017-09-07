@@ -32,6 +32,8 @@ function hexToBase64(str) {
 }
 
 function btoa(bin) {
+  var tableStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  var table = tableStr.split("");
   for (var i = 0, j = 0, len = bin.length / 3, base64 = []; i < len; ++i) {
     var a = bin.charCodeAt(j++), b = bin.charCodeAt(j++), c = bin.charCodeAt(j++);
     if ((a | b | c) > 255) throw new Error("String contains an invalid character");
