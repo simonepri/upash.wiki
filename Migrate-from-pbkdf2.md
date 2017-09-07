@@ -8,8 +8,7 @@ users.forEach(user => {
   var hash = JSON.stringify({
     hash: JSON.stringify({
       salt: user.salt,
-      secret: user.secret, // Or hexToBase64(user.secret) if the secret was
-                           // saved with an hex base.
+      secret: user.secret, // Should be encoded in base64. If secret was saved with another base, convert it to base 64
       iterations: user.iterations,
       keylen: user.keylen,
       digest: user.digest // 'sha1' or 'sha256' or 'sha512'
@@ -19,6 +18,16 @@ users.forEach(user => {
   user.hash = hash;  // Now you can pass user.hash to the verify function of
                      // this package.
 })
+```
+
+## Base conversion utilies
+### hex -> base64
+```js
+function hexToBase64(str) {
+  return btoa(String.fromCharCode.apply(null,
+    str.replace(/\r|\n/g, "").replace(/([\da-fA-F]{2}) ?/g, "0x$1 ").replace(/ +$/, "").split(" "))
+  );
+}
 
 function btoa(bin) {
   for (var i = 0, j = 0, len = bin.length / 3, base64 = []; i < len; ++i) {
@@ -29,11 +38,5 @@ function btoa(bin) {
                             (isNaN(b + c) ? "=" : table[c & 63]);
   }
   return base64.join("");
-}
-
-function hexToBase64(str) {
-  return btoa(String.fromCharCode.apply(null,
-    str.replace(/\r|\n/g, "").replace(/([\da-fA-F]{2}) ?/g, "0x$1 ").replace(/ +$/, "").split(" "))
-  );
 }
 ```
